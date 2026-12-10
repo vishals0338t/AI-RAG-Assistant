@@ -1,0 +1,283 @@
+{
+  "name": "AI RAG Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "doom",
+          "mode": "list",
+          "cachedResultName": "doom"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        0
+      ],
+      "id": "e5e9d4a3-1a9e-4526-9b05-ca17895ea058",
+      "name": "Qdrant Vector Store",
+      "credentials": {
+        "qdrantApi": {
+          "id": "ASJfphEpuKIa3V36",
+          "name": "Qdrant account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        248,
+        232
+      ],
+      "id": "f755af01-d9ab-45cb-b65b-de636093a6f9",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "lUj3jbOBHOhzGF9e",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        240
+      ],
+      "id": "6ecf0cb5-a82c-4ecb-8f20-2339d31fc071",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "formTitle": "Rag assistant",
+        "formDescription": "Upload a PDF to chat with your document",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Upload PDF",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "redirect",
+              "redirectUrl": "http://localhost:5678/webhook/64da57bf-96b4-4308-b421-bd57b0d39b12/chat"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        16,
+        112
+      ],
+      "id": "4affa47c-09d3-47e1-9491-09fb287a0fd0",
+      "name": "On form submission",
+      "webhookId": "cab63ec7-809f-4eb5-8e0a-2773379da8b0"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        16,
+        640
+      ],
+      "id": "f516b2c8-db1f-4fbc-9006-e6fadaa9ceba",
+      "name": "When chat message received",
+      "webhookId": "64da57bf-96b4-4308-b421-bd57b0d39b12"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        272,
+        640
+      ],
+      "id": "e0f42a43-8aa0-45cb-aa50-625125122d40",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        248,
+        872
+      ],
+      "id": "fa229f56-2c31-466e-873e-b1ed6adeb618",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "lUj3jbOBHOhzGF9e",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search the Doom collection for relevant information from PDFs uploaded by the user. Use this tool whenever the user asks questions about their uploaded documents. Return relevant information from the retrieved documents. If no relevant information is found, say so instead of making up an answer.",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "doom",
+          "mode": "list",
+          "cachedResultName": "doom"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        376,
+        872
+      ],
+      "id": "1cfbcd32-0f96-408d-a691-649c06efd406",
+      "name": "Qdrant Vector Store1",
+      "credentials": {
+        "qdrantApi": {
+          "id": "ASJfphEpuKIa3V36",
+          "name": "Qdrant account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        456,
+        1080
+      ],
+      "id": "d4e2978e-942f-41a8-9cc9-ef7b37e54096",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "lUj3jbOBHOhzGF9e",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "68444143-66cf-4be7-b644-335d0a0b8fa4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5fd571bae353841608e1d9ef0419e5b769603f390971ae9282056841846f190b"
+  },
+  "nodeGroups": [],
+  "id": "ztBuA58jJtxXELNg",
+  "tags": []
+}
