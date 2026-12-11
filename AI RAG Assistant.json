@@ -15,8 +15,8 @@
       "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
       "typeVersion": 1.4,
       "position": [
-        240,
-        0
+        96,
+        752
       ],
       "id": "e5e9d4a3-1a9e-4526-9b05-ca17895ea058",
       "name": "Qdrant Vector Store",
@@ -32,8 +32,8 @@
       "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
       "typeVersion": 1,
       "position": [
-        248,
-        232
+        112,
+        976
       ],
       "id": "f755af01-d9ab-45cb-b65b-de636093a6f9",
       "name": "Embeddings Google Gemini",
@@ -52,8 +52,8 @@
       "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
       "typeVersion": 1.1,
       "position": [
-        416,
-        240
+        240,
+        976
       ],
       "id": "6ecf0cb5-a82c-4ecb-8f20-2339d31fc071",
       "name": "Default Data Loader"
@@ -83,8 +83,8 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.8,
       "position": [
-        16,
-        112
+        -576,
+        752
       ],
       "id": "4affa47c-09d3-47e1-9491-09fb287a0fd0",
       "name": "On form submission",
@@ -98,8 +98,8 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.5,
       "position": [
-        16,
-        640
+        576,
+        832
       ],
       "id": "f516b2c8-db1f-4fbc-9006-e6fadaa9ceba",
       "name": "When chat message received",
@@ -112,8 +112,8 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        272,
-        640
+        832,
+        624
       ],
       "id": "e0f42a43-8aa0-45cb-aa50-625125122d40",
       "name": "AI Agent"
@@ -125,8 +125,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        248,
-        872
+        816,
+        848
       ],
       "id": "fa229f56-2c31-466e-873e-b1ed6adeb618",
       "name": "Google Gemini Chat Model",
@@ -152,8 +152,8 @@
       "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
       "typeVersion": 1.4,
       "position": [
-        376,
-        872
+        944,
+        848
       ],
       "id": "1cfbcd32-0f96-408d-a691-649c06efd406",
       "name": "Qdrant Vector Store1",
@@ -169,8 +169,8 @@
       "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
       "typeVersion": 1,
       "position": [
-        456,
-        1080
+        1024,
+        1056
       ],
       "id": "d4e2978e-942f-41a8-9cc9-ef7b37e54096",
       "name": "Embeddings Google Gemini1",
@@ -180,6 +180,37 @@
           "name": "Google Gemini(PaLM) Api account"
         }
       }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:6333/collections/doom/points/delete?wait=true",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"filter\": {}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -352,
+        816
+      ],
+      "id": "aacc806a-31f7-49b4-8b4d-e2afa76a6097",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch"
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        -128,
+        752
+      ],
+      "id": "93c04b40-3e86-4b7d-b44e-75e6cddc4a25",
+      "name": "Merge"
     }
   ],
   "pinData": {},
@@ -210,7 +241,12 @@
       "main": [
         [
           {
-            "node": "Qdrant Vector Store",
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
             "type": "main",
             "index": 0
           }
@@ -265,6 +301,28 @@
           }
         ]
       ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -272,7 +330,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "68444143-66cf-4be7-b644-335d0a0b8fa4",
+  "versionId": "52d96c06-4bf7-47e6-8cf4-c108630159ec",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "5fd571bae353841608e1d9ef0419e5b769603f390971ae9282056841846f190b"
